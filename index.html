@@ -11,11 +11,11 @@ button:focus-visible{outline:2px solid var(--paper);outline-offset:-4px}
 #v{display:flex;margin:0 6px 0 2px;padding-left:2px}#v[hidden]{display:none}#v button{padding:0 11px}#v button[aria-pressed=true]{background:none;color:var(--paper);box-shadow:inset 0 -2px var(--paper)}
 iframe{border:0;width:100%;height:100%;display:block}
 </style></head><body>
-<nav aria-label="Estilos"><button data-f="vidrio">Vidrio</button><span id="v" role="group" aria-label="Transición de Vidrio"><button data-v="a">A</button><button data-v="b">B</button><button data-v="c">C</button></span><button data-f="lente">Lente</button><button data-f="linea-de-tiempo">Línea de tiempo</button><button data-f="antes-y-despues">Antes y después</button><button data-f="escenario-led">Escenario LED</button><button id="r">Repetir carga</button></nav>
+<nav aria-label="Estilos"><button data-f="vidrio">Vidrio</button><span id="v" role="group" aria-label="Transición"><button data-v="a">A</button><button data-v="b">B</button><button data-v="c">C</button></span><button data-f="lente">Lente</button><button data-f="linea-de-tiempo">Línea de tiempo</button><button data-f="antes-y-despues">Antes y después</button><button data-f="escenario-led">Escenario LED</button><button id="r">Repetir carga</button></nav>
 <iframe title="Estilo elegido"></iframe>
 <script>
-const f=document.querySelector('iframe'),b=[...document.querySelectorAll('[data-f]')];v=document.getElementById('v'),vs=[...v.children];let cur,ver='a';
-const go=x=>{cur=x;f.contentWindow.location.replace(x.dataset.f+'.html?'+(x===b[0]?'v='+ver+'&':'')+Date.now());b.forEach(y=>y.setAttribute('aria-pressed',y===x));v.hidden=x!==b[0];vs.forEach(y=>y.setAttribute('aria-pressed',y.dataset.v===ver));x.scrollIntoView({inline:'center',block:'nearest'});history.replaceState(null,'','#'+x.dataset.f)};
+const f=document.querySelector('iframe'),b=[...document.querySelectorAll('[data-f]')];v=document.getElementById('v'),vs=[...v.children];let cur;const ver={vidrio:'a','linea-de-tiempo':'a'};
+const go=x=>{cur=x;f.contentWindow.location.replace(x.dataset.f+'.html?'+(ver[x.dataset.f]?'v='+ver[x.dataset.f]+'&':'')+Date.now());b.forEach(y=>y.setAttribute('aria-pressed',y===x));v.hidden=!ver[x.dataset.f];x.after(v);vs.forEach(y=>y.setAttribute('aria-pressed',y.dataset.v===ver[x.dataset.f]));x.scrollIntoView({inline:'center',block:'nearest'});history.replaceState(null,'','#'+x.dataset.f)};
 const from=()=>b.find(x=>x.dataset.f===location.hash.slice(1))||b[0];
-b.forEach(x=>x.onclick=()=>go(x));vs.forEach(y=>y.onclick=()=>{ver=y.dataset.v;go(b[0])});document.getElementById('r').onclick=()=>go(cur);addEventListener('hashchange',()=>go(from()));go(from());
+b.forEach(x=>x.onclick=()=>go(x));vs.forEach(y=>y.onclick=()=>{ver[cur.dataset.f]=y.dataset.v;go(cur)});document.getElementById('r').onclick=()=>go(cur);addEventListener('hashchange',()=>go(from()));go(from());
 </script></body></html>
