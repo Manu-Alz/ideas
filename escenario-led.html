@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AERONYM</title><meta name="description" content="Films, websites and ads for startups with something to show.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..700&display=swap">
+<link rel="stylesheet" href="shared/base.css"><link rel="stylesheet" href="shared/trip.css">
+<style>
+:root{--bg:#050807;--ink:#f2f7f4;--mute:#c0cdc6;--font:"Host Grotesk",system-ui,sans-serif;--g:clamp(20px,3.2vw,56px);color-scheme:dark}
+.hero{position:relative;height:100svh;min-height:640px;overflow:hidden;display:flex;flex-direction:column;isolation:isolate}
+#c{position:absolute;inset:0;width:100%;height:100%;z-index:-1;display:block}
+header{display:flex;align-items:center;gap:20px;height:76px;padding:0 var(--g);flex:none}
+nav{display:flex;margin-left:auto;font-size:15px;color:var(--ink)}nav a{padding:10px 14px;transition:color .2s}nav a:hover{color:var(--mute)}
+.btn{display:inline-flex;align-items:center;height:48px;padding:0 22px;border-radius:99px;font-size:16px;font-weight:500;white-space:nowrap;transition:background-color .2s}.btn:active{transform:translateY(1px)}
+.fill{background:var(--ink);color:var(--bg)}.fill:hover{background:#fff}.ghost{box-shadow:inset 0 0 0 1px rgb(255 255 255/.24)}.ghost:hover{background:rgb(255 255 255/.08)}
+header .btn{height:42px;padding:0 18px;font-size:15px}
+.copy{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:32px;padding:0 var(--g) clamp(28px,5.4vh,56px)}
+h1{margin:0;font-weight:500;font-size:clamp(2.8rem,min(6.4vw,11.4vh),6.6rem);line-height:.96;letter-spacing:-.045em;max-width:8.4em;text-wrap:balance}
+.side{flex:none;max-width:22em}.side p{margin:0 0 22px;font-size:clamp(1.0625rem,1.3vw,1.25rem);line-height:1.42;color:var(--mute);text-wrap:balance}
+.acts{display:flex;gap:10px}
+.there{--ink2:#06140d}.trip.there header,.next{--ink:#06140d;--bg:#d2ffde;--mute:#2c4a39;color:var(--ink)}.trip.there header .fill:hover{background:#1c3a2a}
+.next{background:var(--bg);display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);align-items:center;gap:clamp(24px,4vw,72px);padding:88px var(--g) 36px}
+.next h2{font-size:clamp(1.25rem,1.7vw,1.625rem);letter-spacing:-.02em}.list ul{list-style:none;margin:18px 0 0;padding:0}
+.list button{display:block;border:0;background:none;padding:0;color:var(--ink);font-weight:600;font-size:min(10.6vw,20vh);line-height:.94;letter-spacing:-.06em;opacity:.24;transition:opacity .4s}.list button:hover{opacity:.55}.list button[aria-pressed=true]{opacity:1}
+.show{display:grid;gap:20px}.box{position:relative;height:min(56svh,30vw)}.box canvas{position:absolute;left:0;top:0;height:100%;max-width:100%;border-radius:18px;background:#06140d;clip-path:inset(100% 0 0 0 round 18px);transition:clip-path .75s cubic-bezier(.7,0,.2,1)}.box canvas.gone{clip-path:inset(0 0 100% 0 round 18px)}.box canvas.on{clip-path:inset(0 0 0 0 round 18px)}
+.show p{font-size:clamp(1.125rem,1.7vw,1.625rem);line-height:1.3;letter-spacing:-.02em;font-weight:500;min-height:2.6em;max-width:19em}
+@media(max-width:860px){.next{grid-template-columns:minmax(0,1fr);align-content:start;gap:26px;padding:100px 20px 24px}.list button{font-size:min(21vw,12vh)}.box{height:min(38svh,56vw)}nav{display:none}header .btn{margin-left:auto}.copy{flex-direction:column;align-items:flex-start;gap:16px;padding-bottom:32px}h1{font-size:clamp(2.7rem,13vw,4rem)}}
+/* La pared LED es un telón: va delante y, al subir, deja ver la sección que ya estaba detrás */
+.trip .pin>.hero{z-index:2}.trip .pin>.next{z-index:1}
+</style></head><body>
+<main class="stage" id="stage"><div class="pin" id="pin">
+  <header><a class="logo" href="#" aria-label="Aeronym"><svg data-lockup></svg></a><nav class="in" aria-label="Main"><a href="#work">Work</a><a href="#services">Services</a><a href="#process">Process</a></nav><a class="btn fill in" href="#contact">Start a project</a></header>
+<section class="hero">
+  <canvas id="c" aria-hidden="true"></canvas>
+  <div class="copy" data-o=".01 .13 60"><h1 class="in" style="--i:1">Give your launch a stage</h1><div class="side in" style="--i:3"><p>Films, websites and ads for startups with something to show.</p><div class="acts"><a class="btn fill" href="#contact">Start a project</a><a class="btn ghost" href="#work">See the work</a></div></div></div>
+</section>
+<section class="next" id="work" aria-labelledby="t2">
+  <div class="list"><h2 id="t2" data-r=".34 .86 50">What goes on screen</h2><ul id="ul"><li data-r=".30 .84 70"><button aria-pressed="true">Films</button></li><li data-r=".26 .82 80"><button aria-pressed="false">Websites</button></li><li data-r=".22 .80 90"><button aria-pressed="false">Ads</button></li></ul></div>
+  <div class="show" data-r=".12 .78 120"><div class="box" id="box"><canvas aria-label="Sample launch film" style="aspect-ratio:16/9"></canvas><canvas aria-label="Sample website" style="aspect-ratio:1.05"></canvas><canvas aria-label="Sample ad" style="aspect-ratio:9/16"></canvas></div><p id="say"></p></div>
+</section>
+</div></main>
+<script src="shared/logo.js"></script><script src="shared/loader.js"></script><script src="shared/trip.js"></script><script src="shared/reel.js"></script>
+<script>
+(() => {
+const cv = document.getElementById('c'), still = matchMedia('(prefers-reduced-motion: reduce)').matches, cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), out = t => 1 - (1 - cl(t)) ** 4, io = t => { t = cl(t); return t < .5 ? 8 * t ** 4 : 1 - (-2 * t + 2) ** 4 / 2; };
+/* Contenido de la pantalla. Rojo = luz blanca, verde = campo de color, negro = apagado */
+const CW = 840, CH = 200, SPAN = 1.1, k2 = document.createElement('canvas'); k2.width = CW; k2.height = CH; const c = k2.getContext('2d', { willReadFrequently: false }), mark = new Path2D(LOGO.mark), word = LOGO.letters.map(d => new Path2D(d)); let vis = 600, small = false;
+const G = v => `rgb(0,${Math.round(v)},0)`, bg = v => { c.fillStyle = G(v); c.fillRect(0, 0, CW, CH); };
+const say = (s, y, fill, max = .84) => { c.font = '600 100px "Host Grotesk",system-ui'; c.letterSpacing = '-4px'; const w = c.measureText(s).width, z = Math.min(vis * max / w, CH * max / 78); c.save(); c.translate(CW / 2 + 2 * z, CH / 2 + y); c.scale(z, z); c.textAlign = 'center'; c.fillStyle = fill; c.fillText(s, 0, 36); c.restore(); };
+const LOOP = 11.2;
+function show(T) {
+  T %= LOOP; c.textBaseline = 'alphabetic';
+  if (T < 2.7) { const n = Math.floor(T / .9), k = T / .9 - n; bg(n * 26 + 14); c.fillStyle = G(120 + n * 26); c.beginPath(); c.moveTo(CW / 2, CH / 2); c.arc(CW / 2, CH / 2, CW, -Math.PI / 2, -Math.PI / 2 + k * Math.PI * 2); c.fill(); say(String(3 - n), (1 - out(k * 3)) * CH * .8 - io((k - .82) / .18) * CH, 'rgb(255,0,0)'); return; }
+  const t = T - 2.7;
+  if (t < 3.6) { bg(66); const r = out(t / .9) * CW * .62; c.fillStyle = G(255); c.beginPath(); c.arc(CW / 2, CH / 2, r, 0, 7); c.fill();
+    c.fillStyle = '#000'; const lock = !small && t > 1.75, e = lock ? out((t - 1.75) / .8) : out((t - .3) / .7), x = small || lock ? io((t - 3.15) / .45) : io((t - 1.4) / .4);
+    if (!lock) { const z = Math.min(CH * .76 / 270, vis * .7 / 360) * (.7 + .3 * e); c.save(); c.translate(CW / 2 - 180 * z, CH / 2 - 135 * z + (1 - e) * CH - x * CH * 1.1); c.scale(z, z); c.fill(mark); c.restore(); }
+    else { const z = vis * .82 / 2000; c.save(); c.translate(CW / 2 - 1000 * z, CH / 2 - 135 * z - x * CH); c.scale(z, z); c.save(); c.translate(0, (1 - e) * 900); c.fill(mark); c.restore(); word.forEach((p, i) => { c.save(); c.translate(0, (1 - out((t - 1.8 - i * .05) / .8)) * 900); c.fill(p, 'evenodd'); c.restore(); }); c.restore(); }
+    return; }
+  const u = t - 3.6, i = Math.min(2, Math.floor(u / 1.45)), k = u - i * 1.45, on = i % 2, e = io(k / .45); bg(on ? 128 : 255); c.fillStyle = G(on ? 255 : 128); const h = CH * e; if (i === 0) { bg(255); c.fillStyle = G(128); } c.fillRect(0, CH - h, CW, h);
+  const off = i === 2 ? io((k - 1.2) / .4) : io((k - 1.2) / .25) * .999; say(['Films', 'Websites', 'Ads'][i], (1 - out((k - .18) / .7)) * CH * 1.1 - off * CH * 1.1, on ? '#000' : 'rgb(255,0,0)');
+  if (i === 2 && k > 1.2) { const s = io((k - 1.25) / .4); c.fillStyle = '#000'; c.fillRect(0, 0, CW, CH / 2 * s); c.fillRect(0, CH - CH / 2 * s, CW, CH / 2 * s); }
+}
+const gl = cv.getContext('webgl2', { antialias: false, alpha: true });
+const FS = `#version 300 es
+precision highp float; out vec4 o; uniform vec2 uR,uP; uniform float uT,uK,uF,uY,uS,uH; uniform sampler2D uC;
+const float HW=.52, SP=1.1; const vec3 CAM=vec3(0.,.20,-.55); const vec3 MINT=vec3(.8235,1.,.8706); uniform float uL; // uL: altura del telón
+float h(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
+vec3 ray(vec2 p){ vec3 d=normalize(vec3(p.x,p.y-uY,uF)); float a=uP.x*.05*(1.-smoothstep(0.,.3,uL)),c=cos(a),s=sin(a); return vec3(d.x*c+d.z*s,d.y,d.z*c-d.x*s); }
+float cyl(vec3 q,vec3 d){ float a=dot(d.xz,d.xz),b=dot(q.xz,d.xz),e=dot(q.xz,q.xz)-1.; return (-b+sqrt(max(b*b-a*e,0.)))/a; }
+vec3 lit(vec2 w,float lod){                       // luz que emite la pantalla en ese punto (ángulo, altura)
+  vec2 uv=vec2((w.x+SP)/(2.*SP),w.y/HW); vec2 t=textureLod(uC,uv,lod).rg*step(abs(w.x),SP);
+  vec2 q=vec2(w.x*2.1,w.y*3.2); float f=n(q+vec2(uT*.22,-uT*.10)+n(q*1.7-uT*.16)*1.5), g=n(q*2.3+f*2.-uT*.2);
+  vec3 c=mix(vec3(.0,.16,.13),vec3(.02,.62,.34),smoothstep(.15,.55,f)); c=mix(c,vec3(.70,1.,.62),smoothstep(.50,.88,f*.7+g*.42)); 
+  return (c*t.y*t.y*1.25+vec3(1.,1.,.97)*t.x*1.15);
+}
+void main(){
+  vec2 p=(gl_FragCoord.xy-.5*uR)/uR.y; vec3 d=ray(p), col=vec3(.012,.020,.017); float al=1., fl=0., tw=cyl(CAM,d), tf=d.y<0.?-CAM.y/d.y:1e9;
+  vec3 pd=ray(vec2(uP.x*uR.x/uR.y,uP.y)*.5); float pt=cyl(CAM,pd); vec3 ph=CAM+pd*pt; vec2 pw=vec2(atan(ph.x,ph.z),ph.y-uL);
+  if(tw<tf){ vec3 q=CAM+d*tw; vec2 w=vec2(atan(q.x,q.z),q.y-uL); float px=tw/(uF*uR.y);
+    if(w.y<0.){ al=smoothstep(-.022-px,-.022+px,w.y); col=mix(vec3(.10,.17,.13),vec3(.012,.02,.017),smoothstep(-.021,-.012,w.y)); }   // canto inferior y, debajo, el hueco
+    else if(w.y<HW&&abs(w.x)<SP){ vec2 id=floor(w/uS)+.5, f=w/uS-id, wc=id*uS; 
+      vec2 dl=wc-pw; float m=exp(-dot(dl,dl)*70.)*uH, on=smoothstep(0.,.25,uK*2.3-abs(wc.x)*1.1-h(id)*.35);
+      vec3 e=lit(wc,1.)*on; e+=vec3(.55,1.,.72)*m*.5*(.4+.6*h(id+floor(uT*9.))); float L=clamp(max(e.r,max(e.g,e.b)),0.,1.), aa=tw/(uF*uR.y)/uS, r=.17+.27*sqrt(L);
+      float dt=smoothstep(r+aa*.75,r-aa*.75,length(f)); col=vec3(.010,.016,.014)+dt*(e*1.45+vec3(.030,.042,.037)); col+=lit(w,4.5)*.16*on; col*=1.-.55*smoothstep(.55,1.05,abs(w.x)); 
+      vec2 sm=abs(fract(vec2(w.x,w.y)/(uS*12.5))-.5); col*=1.-.35*smoothstep(.5-.06,.5,max(sm.x,sm.y));       // juntas entre paneles
+    } else { float a=max(w.y-HW,0.); col+=lit(vec2(w.x,HW*.8),6.)*exp(-a*9.)*.20*uK; }
+  } else { vec3 q=CAM+d*tf; vec3 rd=vec3(d.x,-d.y,d.z); float t2=cyl(q,rd); vec3 e=q+rd*t2; vec2 w=vec2(atan(e.x,e.z),e.y); float fr=mix(.05,.62,pow(1.-abs(d.y),5.));
+    vec3 s=vec3(0.); for(int i=0;i<6;i++){ float j=(float(i)+h(gl_FragCoord.xy+float(i)*7.))/6.; s+=lit(vec2(w.x+(h(gl_FragCoord.yx+float(i))-.5)*.03*(.2+t2),clamp(w.y+(j-.5)*.34*t2,.02,HW-.02)),2.+t2*2.5)*step(w.y-.10,HW); }
+    float edge=exp(-t2*1.35); float up=1.-smoothstep(0.,.25,uL); col+=s/6.*fr*(.55*edge+.18)*1.25*uK*up; col+=lit(vec2(w.x,HW*.5),7.)*exp(-t2*2.6)*.16*uK*up; fl=smoothstep(0.,.42,uL*2.7-t2*.62); fl*=fl; col+=vec3(.45,1.,.62)*exp(-t2*2.2)*smoothstep(0.,.10,uL)*.5; al=1.-smoothstep(.55,1.,fl); }
+  col=1.-exp(-col*1.55); col=pow(col,vec3(.86)); col+=(h(gl_FragCoord.xy+fract(uT)*53.)-.5)*.016; col=mix(col,MINT,fl); o=vec4(clamp(col,0.,1.)*al,al);
+}`;
+/* Sección siguiente: las piezas se turnan solas hasta que la persona elige una */
+const FN = [REEL.film, REEL.site, REEL.ad], SAY = ['Why you exist, told in motion.', 'The place everyone lands after the film.', 'The same story, cut for every feed.'], btns = [...document.querySelectorAll('#ul button')], cvs = [...document.querySelectorAll('#box canvas')], O2 = { hot: '#1fd67a', bg: '#06140d', font: '"Host Grotesk",system-ui,sans-serif' }; let act = -1, AT = 0;
+const pick = i => { if (i === act) return; act = i; AT = [2.5, .6, .8][i]; btns.forEach((b, k) => b.setAttribute('aria-pressed', k === i)); cvs.forEach((c, k) => { c.classList.toggle('on', k === i); c.classList.toggle('gone', k < i); }); document.getElementById('say').textContent = SAY[i]; if (trip.still) cvs.forEach((c, k) => REEL.paint(c, FN[k], [3.7, 1, 1.4][k], O2)); };
+let auto = true, hold = 0; btns.forEach((b, i) => { b.onclick = () => { auto = false; document.getElementById('say').setAttribute('aria-live', 'polite'); pick(i); }; });
+let u, tex; if (gl) { const P = gl.createProgram(), sh = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(x)); return x; }; gl.attachShader(P, sh(gl.VERTEX_SHADER, '#version 300 es\nin vec2 a;void main(){gl_Position=vec4(a,0.,1.);}')); gl.attachShader(P, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(P); gl.useProgram(P); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0); u = Object.fromEntries(['uR', 'uP', 'uT', 'uK', 'uF', 'uY', 'uS', 'uH', 'uL'].map(n => [n, gl.getUniformLocation(P, n)]));
+  tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); }
+const trip = Trip({ span: 2.7, there: .06, past: .90, out: [0, .055], back: [.86, .96] }); let F = 1.45, Y = .07, S = .0105, px = 0, py = 0, sx = 0, sy = 0, hov = 0, hand = 0, born = 0, T = 0, last = 0;
+const size = () => { const W = cv.clientWidth, H = cv.clientHeight, d = Math.min(devicePixelRatio || 1, 1.75); cv.width = W * d; cv.height = H * d; if (gl) gl.viewport(0, 0, cv.width, cv.height); const a = W / H; small = a < .9; F = small ? .98 : 1.45; Y = small ? .115 : .075; S = small ? .0072 : .0105;
+  const X = a / 2 / F, A = X * X + 1, t = (.55 + Math.sqrt(.3025 + A * (1 - .3025))) / A, th = Math.min(SPAN, Math.atan2(X * t, t - .55)); vis = Math.min(CW, th / SPAN * CW) * .94; if (still) draw(0); };
+addEventListener('pointermove', e => { px = e.clientX / innerWidth * 2 - 1; py = 1 - e.clientY / innerHeight * 2; hand = performance.now(); }, { passive: true });
+function draw(now) {
+  const dt = Math.min(.1, Math.max(0, now - last) / 1000), q = 1 - Math.exp(-dt * 7); last = now; sx += (px - sx) * q; sy += (py - sy) * q; hov += ((hand && now - hand < 2500 ? 1 : 0) - hov) * (1 - Math.exp(-dt * 3)); if (born) T += dt; trip.tick(dt); if (!still) { if (auto && trip.p > .8 && (hold += dt) > 4.2) { hold = 0; pick((act + 1) % 3); } if (trip.p > .05) { AT += dt; cvs.forEach((c, k) => { if (k === act || dt > .05) REEL.paint(c, FN[k], AT + [0, 0, 0][k], O2); }); } if (trip.p >= .90) return; }
+  show(still ? 5.4 : T); if (!gl) return;
+  { const e = still ? 0 : trip.seg(.07, .90); gl.uniform1f(u.uL, 1.02 * (e * e * (3 - 2 * e) * .7 + e * e * .3)); }
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, k2); gl.generateMipmap(gl.TEXTURE_2D);
+  gl.uniform2f(u.uR, cv.width, cv.height); gl.uniform2f(u.uP, sx, sy); gl.uniform1f(u.uT, still ? 4 : now / 1000); gl.uniform1f(u.uK, still ? 1 : born ? cl((now - born) / 1100) : 0); gl.uniform1f(u.uF, F); gl.uniform1f(u.uY, Y); gl.uniform1f(u.uS, S); gl.uniform1f(u.uH, still ? 0 : hov); gl.drawArrays(gl.TRIANGLES, 0, 3);
+}
+size(); addEventListener('resize', size);
+if (!still) requestAnimationFrame(function loop(n) { requestAnimationFrame(loop); if (!document.hidden) draw(n); });
+document.fonts.ready.then(() => pick(0)); addEventListener('resize', () => { if (still) { const a = act; act = -1; pick(a); } });
+Loader({ ready: document.fonts.load('600 100px "Host Grotesk"'), onReveal() { born = performance.now(); T = 0; if (still) draw(0); } });
+})();
+</script></body></html>

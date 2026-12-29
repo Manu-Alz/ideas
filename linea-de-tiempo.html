@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AERONYM</title><meta name="description" content="Aeronym makes the film, the website and the ads for your launch.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..600&display=swap">
+<link rel="stylesheet" href="shared/base.css"><link rel="stylesheet" href="shared/trip.css">
+<style>
+:root{--bg:#090808;--ink:#f6f4f2;--mute:#aaa4a0;--dim:#8b8581;--line:rgb(255 255 255/.10);--panel:#121110;--cell:#1b1918;--hot:#ff6a2e;--font:"Geist",system-ui,sans-serif;--g:clamp(20px,4.4vw,72px);color-scheme:dark}
+.hero{position:relative;height:100svh;min-height:680px;overflow:hidden;display:flex;flex-direction:column;isolation:isolate}
+#c{position:absolute;inset:0;width:100%;height:100%;z-index:-1;display:block}
+header{display:flex;align-items:center;gap:28px;height:76px;padding:0 var(--g);flex:none}
+nav{display:flex;font-size:14px;color:var(--mute)}nav a{padding:10px 14px;transition:color .2s}nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;height:46px;padding:0 20px;border-radius:12px;font-size:15px;font-weight:500;transition:background-color .2s}.btn:active{transform:translateY(1px)}
+.fill{background:var(--ink);color:var(--bg)}.fill:hover{background:#fff}.ghost{box-shadow:inset 0 0 0 1px rgb(255 255 255/.18)}.ghost:hover{background:rgb(255 255 255/.07)}
+header .btn{margin-left:auto;height:40px;font-size:14px;padding:0 16px;border-radius:10px}
+.copy{padding:clamp(16px,4.4vh,44px) var(--g) 0;flex:none}
+h1{margin:0;font-weight:500;font-size:clamp(2.6rem,min(5.3vw,9.4vh),5.4rem);line-height:1;letter-spacing:-.045em;max-width:9em}
+.sub{margin:clamp(14px,2.2vh,20px) 0 clamp(18px,3vh,28px);font-size:clamp(1rem,1.25vw,1.1875rem);line-height:1.5;color:var(--mute);max-width:26em}
+.acts{display:flex;gap:10px}
+.win{position:relative;flex:1;min-height:0;margin:clamp(28px,5.2vh,52px) var(--g) 0;border-radius:16px 16px 0 0;background:var(--panel);display:grid;grid-template-columns:auto minmax(0,1fr);overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}
+.win::before{content:"";position:absolute;inset:0 0 auto;height:1px;z-index:2;background:radial-gradient(38% 100% at var(--bx,72%) 0,#fff,var(--hot) 42%,transparent)}
+.win::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(44% 60% at var(--bx,72%) 0,rgb(255 120 60/.16),transparent)}
+.view{padding:16px 0 16px 16px;height:100%;min-height:0;display:flex}
+.view canvas{height:100%;aspect-ratio:16/9;border-radius:8px;display:block;background:#000}
+.time{position:relative;padding:16px 20px 16px 104px;display:grid;grid-template-rows:22px repeat(3,minmax(0,1fr));gap:8px;min-width:0}
+.tick{display:flex;justify-content:space-between;font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums}
+.trk{position:relative;display:flex;gap:4px;min-height:0;max-height:84px}
+.trk>b{position:absolute;right:calc(100% + 0px);width:88px;top:50%;transform:translateY(-50%);font-size:13.5px;font-weight:500;color:var(--mute)}
+.clip{position:relative;border-radius:7px;background:var(--cell);font-size:12.5px;color:var(--mute);padding:9px 11px;overflow:hidden;white-space:nowrap;min-width:0;transition:color .25s,background-color .25s}
+.clip.on{background:#3a2015;color:#ffd9c7}
+.head{position:absolute;top:34px;bottom:16px;width:1px;background:var(--hot);left:104px;will-change:transform;pointer-events:none}.head::before{content:"";position:absolute;left:-4px;top:-5px;width:9px;height:9px;border-radius:2px;background:var(--hot)}
+.time input{position:absolute;inset:0 20px 0 104px;width:auto;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.time:has(input:focus-visible){outline:2px solid var(--ink);outline-offset:-3px}
+.next{background:#0b0a09;z-index:2}
+.top{position:absolute;inset:0 0 auto;padding:clamp(96px,14vh,136px) var(--g) 0;display:grid;gap:16px;z-index:3}.top h2{font-size:clamp(2.6rem,min(5.3vw,9.4vh),5.4rem)}.top p{max-width:30em;font-size:clamp(1rem,1.25vw,1.1875rem);line-height:1.5;color:var(--mute)}
+.tracks{--u:14.5svh;position:absolute;left:0;right:0;bottom:clamp(20px,4vh,40px);display:grid;gap:12px}.tr{grid-column:1;display:flex;gap:10px;width:max-content;height:calc(var(--u)*var(--k,1));will-change:transform}
+.tr canvas{height:100%;width:auto;border-radius:8px;opacity:.30;transition:opacity .35s}.tr canvas.on{opacity:1}
+.tracks span{grid-column:1;justify-self:start;align-self:stretch;display:flex;align-items:center;padding:0 90px 0 var(--g);font-size:15px;font-weight:500;background:linear-gradient(90deg,#0b0a09 45%,transparent);z-index:1}
+.now{position:absolute;top:0;bottom:0;left:0;width:2px;margin-left:-1px;background:linear-gradient(transparent,#ffd9c2 34%,#fff 60%,#ff8a4c);box-shadow:0 0 22px 3px rgb(255 120 50/.55),0 0 90px 16px rgb(255 100 30/.22);transition:box-shadow .5s;z-index:2}.land .now{box-shadow:0 0 34px 6px rgb(255 140 70/.95),0 0 170px 46px rgb(255 100 30/.42)}
+.lip{display:none}.trip .lip{display:block;position:absolute;top:0;bottom:0;left:0;width:min(46vw,620px);z-index:3;pointer-events:none;opacity:0;background:linear-gradient(90deg,transparent,rgb(255 90 30/.05) 14%,rgb(255 100 40/.22) 36%,rgb(255 160 100/.62) 47.5%,#fff 49.8%,#fff 50.2%,rgb(255 160 100/.62) 52.5%,rgb(255 100 40/.22) 64%,rgb(255 90 30/.05) 86%,transparent);mix-blend-mode:screen}
+@media(max-width:860px){.now{top:31%}.top{padding-top:100px}.tracks{--u:15svh}.tracks span{padding-right:44px;font-size:14px}nav{display:none}.win{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);margin-inline:14px}.view{padding:12px 12px 0;height:auto}.view canvas{width:100%;height:auto}.time{padding:12px 14px 12px 78px}.trk>b{width:64px}.head{left:78px;top:30px;bottom:12px}.time input{inset:0 14px 0 78px}.clip{padding:7px 8px;font-size:12px}h1{font-size:clamp(2.6rem,12.4vw,3.8rem)}}
+</style></head><body>
+<main class="stage" id="stage"><div class="pin" id="pin">
+  <header><a class="logo" href="#" aria-label="Aeronym"><svg data-lockup></svg></a><nav class="in" aria-label="Main"><a href="#work">Work</a><a href="#services">Services</a><a href="#process">Process</a></nav><a class="btn fill in" href="#contact">Start a project</a></header>
+<section class="hero">
+  <canvas id="c" aria-hidden="true"></canvas>
+  <div class="copy" data-o=".10 .24 -30"><h1 class="in" style="--i:1">From stealth to everywhere</h1><p class="sub in" style="--i:2">Aeronym makes the film, the website and the ads for your launch.</p><div class="acts in" style="--i:3"><a class="btn fill" href="#contact">Start a project</a><a class="btn ghost" href="#work">See the work</a></div></div>
+  <div class="win in" style="--i:4" id="win">
+    <div class="view"><canvas id="film" aria-label="Sample launch film"></canvas></div>
+    <div class="time" id="time"><div class="tick"><span>0:00</span><span>0:02</span><span>0:04</span><span>0:06</span><span>0:08</span></div>
+      <div class="trk"><b>Film</b><i class="clip" data-a="0" data-b="2.3">Hook</i><i class="clip" data-a="2.3" data-b="4.5">Product</i><i class="clip" data-a="4.5" data-b="6.4">Promise</i><i class="clip" data-a="6.4" data-b="8">Name</i></div>
+      <div class="trk"><b>Website</b><i class="clip" data-a="0" data-b="1.2" style="visibility:hidden"></i><i class="clip" data-a="1.2" data-b="5">Home page</i><i class="clip" data-a="5" data-b="8">Launch post</i></div>
+      <div class="trk"><b>Ads</b><i class="clip" data-a="0" data-b="2.3" style="visibility:hidden"></i><i class="clip" data-a="2.3" data-b="4.2">Wide</i><i class="clip" data-a="4.2" data-b="6.1">Square</i><i class="clip" data-a="6.1" data-b="8">Vertical</i></div>
+      <div class="head" id="head"></div><input id="scrub" type="range" min="0" max="8" step="0.01" value="0" aria-label="Move through the film"></div>
+  </div>
+</section>
+<section class="next" id="work" aria-labelledby="t2">
+  <div class="top"><h2 id="t2" data-r=".34 .56">It all lands at once</h2><p data-r=".40 .62">The film, the website and the ads share one timeline, so launch day hits everywhere together.</p></div>
+  <div class="tracks" id="tracks"><div class="tr" style="--k:1.75;grid-row:1"></div><div class="tr" style="grid-row:2"></div><div class="tr" style="grid-row:3"></div><span style="grid-row:1">Film</span><span style="grid-row:2">Website</span><span style="grid-row:3">Ads</span></div>
+  <i class="now" id="now"></i>
+</section>
+<i class="lip" id="l1"></i><i class="lip" id="l2"></i>
+</div></main>
+<script src="shared/logo.js"></script><script src="shared/loader.js"></script><script src="shared/trip.js"></script><script src="shared/reel.js"></script>
+<script>
+(() => {
+const $ = i => document.getElementById(i), cv = $('c'), still = matchMedia('(prefers-reduced-motion: reduce)').matches, clips = [...document.querySelectorAll('.clip')], scrub = $('scrub'); const trip = Trip({ there: .05, past: .44, back: [.46, .58] }); let born = 0, T = still ? 3.6 : 0, drag = false, px = 0, sx = 0, last = 0;
+clips.forEach(c => c.style.flex = `${c.dataset.b - c.dataset.a} 1 0`); document.querySelectorAll('.clip').forEach(c => c.style.fontStyle = 'normal');
+scrub.addEventListener('input', () => { T = +scrub.value; if (still) ui(); }); scrub.addEventListener('pointerdown', () => drag = true); addEventListener('pointerup', () => drag = false);
+addEventListener('pointermove', e => { px = e.clientX / innerWidth * 2 - 1; }, { passive: true });
+const ui = () => { REEL.paint($('film'), REEL.film, T, { hot: '#ff6a2e' }); $('head').style.transform = `translateX(${T / 8 * scrub.clientWidth}px)`; clips.forEach(c => c.classList.toggle('on', T >= +c.dataset.a && T < +c.dataset.b)); if (!drag) scrub.value = T; };
+const gl = cv.getContext('webgl2', { antialias: false, alpha: false });
+const FS = `#version 300 es
+precision highp float; out vec4 o; uniform vec2 uR,uB; uniform float uT,uK,uM;
+float h(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*f*(f*(f*6.-15.)+10.);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
+float fb(vec2 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*n(p);p=mat2(1.6,1.2,-1.2,1.6)*p+7.;a*=.5;}return s;}
+void main(){
+  vec2 p=(gl_FragCoord.xy-uB)/uR.y; float x=p.x, y=p.y, ax=abs(x);
+  float w=fb(vec2(x*3.2+uT*.05,y*1.5+uT*.16)), s=fb(vec2(x*5.+w*1.6,y*2.2+uT*.34)), top=max(0.,y);
+  float fall=smoothstep(1.-uK*1.25,1.-uK*1.25+.22,y), hit=smoothstep(.62,1.,uK);         // el haz baja y después golpea
+  float len=mix(.55,1.,exp(-top*1.2));
+  float core=exp(-ax*330.)*1.5+exp(-ax*95.)*.55, body=exp(-ax*17.)*(.10+.85*s*s), wide=exp(-ax*5.2)*w*w*.34;
+  float I=(core+body+wide)*len*fall;
+  float fl=(exp(-top*60.)*exp(-ax*3.4)*.75+exp(-top*(15.-6.*s))*exp(-ax*(3.8+2.*w))*(.12+1.25*s*s)+exp(-top*5.2)*exp(-ax*3.)*w*w*.42)*hit;
+  I+=fl; I*=1.+uM*.0;
+  vec3 deep=vec3(.62,.07,.02), hot=vec3(1.,.36,.10), pale=vec3(1.,.86,.72);
+  vec3 col=mix(deep,hot,smoothstep(0.,.34,I))*I*1.25+pale*pow(I,1.9)*.75;
+  col+=vec3(.034,.030,.029); col=1.-exp(-col*1.35); col+=(h(gl_FragCoord.xy+fract(uT)*61.)-.5)*.020; o=vec4(col,1.);
+}`;
+let P, u; if (gl) { const sh = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(x)); return x; }; P = gl.createProgram(); gl.attachShader(P, sh(gl.VERTEX_SHADER, '#version 300 es\nin vec2 a;void main(){gl_Position=vec4(a,0.,1.);}')); gl.attachShader(P, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(P); gl.useProgram(P); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0); u = Object.fromEntries(['uR', 'uB', 'uT', 'uK', 'uM'].map(n => [n, gl.getUniformLocation(P, n)])); }
+/* Sección siguiente: tres pistas que avanzan a distinta velocidad y coinciden bajo la línea de luz */
+const F = [REEL.film, REEL.site, REEL.ad], K = [16 / 9, 1.5, 1], NOW = $('now'), ROWS = [...document.querySelectorAll('.tr')].map((el, i) => { const ts = [[.95, 1.5, 2.9, 3.7, 4.95, 5.7, 3.4, 7, 1.1], [0, 3.2, 4.4, 2.6, 5.5, 0, 4], [.8, 3.4, 1.4, 4.2, .9, 3.6, 1.7, 4.4, 1]][i], ar = i === 2 ? [1, .5625, .8, 1, .5625, 1, .8, 1, .5625, 1] : 0, hit = [6, 4, 6][i]; return { el, hit, far: [1.7, 1.05, 2.3][i], fn: F[i], items: ts.map((t, k) => { const c = document.createElement('canvas'); c.style.aspectRatio = ar ? ar[k] : K[i]; c.setAttribute('aria-hidden', 'true'); el.append(c); return { c, t, live: t }; }) }; }), O2 = { hot: '#ff6a2e', bg: '#1f1510' };
+const still2 = () => ROWS.forEach(r => r.items.forEach(i => REEL.paint(i.c, r.fn, i.t, O2, 1.5)));
+const rows = dt => { const X = W * (W < 860 ? .56 : .735), t = trip.seg(.12, .93), e = 1 - (1 - t) ** 1.6; NOW.style.transform = `translateX(${X}px)`; ROWS.forEach(r => { const h = r.items[r.hit].c, x = X - h.offsetLeft - h.offsetWidth * .5 + (1 - e) * r.far * Math.max(W, 700); r.el.style.transform = `translate3d(${x}px,0,0)`; for (const i of r.items) { const a = x + i.c.offsetLeft, on = X >= a - 5 && X < a + i.c.offsetWidth + 5; i.c.classList.toggle('on', on); if (on && dt) { i.live += dt; REEL.paint(i.c, r.fn, i.live, O2, 1.5); } } }); document.documentElement.classList.toggle('land', trip.p > .92); };
+const slit = bx => { const e = trip.io(.06, .44), a = bx * (1 - e), b = bx + (W - bx) * e, n = $('work'), on = trip.p > .05 && e < 1; n.style.clipPath = e < 1 ? `inset(0 ${W - b}px 0 ${a}px)` : ''; [a, b].forEach((x, i) => { const l = $(i ? 'l2' : 'l1'); l.style.opacity = on ? trip.seg(.05, .09) * (1 - trip.ss(.32, .44)) : 0; l.style.transform = `translateX(${x - l.offsetWidth / 2}px)`; }); };
+document.fonts.ready.then(() => { still2(); if (still) rows(0); });
+let top = 0, W, H, d; const size = () => { W = cv.clientWidth; H = cv.clientHeight; d = Math.min(devicePixelRatio || 1, 1.5); cv.width = W * d; cv.height = H * d; if (gl) gl.viewport(0, 0, cv.width, cv.height); top = $('win').offsetTop; still2(); if (still) { draw(9e3); rows(0); } };
+function draw(now) {
+  const dt = Math.min(.1, (now - last) / 1000); last = now; sx += (px - sx) * (1 - Math.exp(-dt * 2.4)); const k = still ? 1 : born ? Math.min(1, (now - born) / 1900) : 0, m = W < 860, bx = m ? W * .955 : W * .735 + sx * W * .035;
+  trip.tick(dt); if (!still) { slit(bx); if (trip.p > .05) rows(dt); if (trip.p >= .44) return; }
+  if (gl) { gl.uniform2f(u.uR, cv.width, cv.height); gl.uniform2f(u.uB, bx * d, (H - top) * d); gl.uniform1f(u.uT, now / 1000); gl.uniform1f(u.uK, 1 - (1 - k) ** 2.2); gl.drawArrays(gl.TRIANGLES, 0, 3); }
+  const w = $('win'); w.style.setProperty('--bx', (bx - w.offsetLeft) / w.offsetWidth * 100 + '%'); if (!drag && !still && born) T = (T + dt) % 8; ui();
+}
+size(); addEventListener('resize', size); document.fonts.ready.then(size);
+if (!still) requestAnimationFrame(function loop(n) { requestAnimationFrame(loop); if (!document.hidden) draw(n); });
+Loader({ onReveal() { born = performance.now(); T = 0; top = $('win').offsetTop; } });
+})();
+</script></body></html>

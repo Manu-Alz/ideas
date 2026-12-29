@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AERONYM</title><meta name="description" content="Films, websites and ads that show people what your startup does.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="shared/base.css"><link rel="stylesheet" href="shared/trip.css"><link rel="stylesheet" href="shared/ui.css">
+<style>
+:root{--bg:#050608;--ink:#f3f6fa;--mute:#a9b2be;--font:"Inter Tight",system-ui,sans-serif;--g:clamp(20px,2.8vw,44px);--r:99px}
+.pin{background:var(--bg)}#c{z-index:2}.pin>.hero{z-index:3}.trip .pin>.next{z-index:1}
+header{display:grid;grid-template-columns:1fr auto 1fr}header nav{margin:0}header .btn{justify-self:end}
+.copy{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 20px 76px}
+h1{font-size:clamp(2.7rem,min(5.4vw,10vh),5.6rem);max-width:8.6em}.sub{margin:20px 0 clamp(26px,4.6vh,42px);max-width:25em}
+form{position:relative;width:min(100%,520px)}input{width:100%;height:64px;border:0;border-radius:99px;padding:0 74px 0 28px;background:rgb(255 255 255/.09);box-shadow:inset 0 0 0 1px rgb(255 255 255/.2);color:var(--ink);font:400 17px/1 var(--font);transition:box-shadow .2s,background-color .2s}input::placeholder{color:#a9b2be;opacity:1}input:focus-visible{outline:0}input:focus{background:rgb(255 255 255/.13);box-shadow:inset 0 0 0 1.5px rgb(255 255 255/.7)}
+.send{position:absolute;right:8px;top:8px;width:48px;height:48px;border:0;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bg)}.send svg{width:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.note{position:absolute;inset:calc(100% + 14px) 0 auto;margin:0;font-size:14px;color:var(--mute)}
+.next,.trip.past header{--bg:#e6ebf1;--ink:#0a0f16;--mute:#46505d;color:var(--ink)}.next{background:var(--bg);padding:clamp(88px,12.5vh,116px) 0 0;text-align:center}
+.next h2{font-size:clamp(2.6rem,min(5.4vw,10vh),5.6rem)}
+.rail{position:relative;height:min(50svh,38vw);margin-top:clamp(22px,4.4vh,44px)}.rail canvas{height:100%;border-radius:16px;margin:0 auto 20px}.trip .rail canvas{position:absolute;left:50%;top:0;margin:0;will-change:transform,filter}
+.tabs{display:flex;justify-content:center;gap:4px;margin-top:clamp(16px,3vh,28px)}.tabs button{height:44px;padding:0 20px;border:0;border-radius:99px;background:none;font-size:16px;font-weight:500;color:var(--mute);transition:color .25s,background-color .25s}.tabs button:hover{color:var(--ink)}.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#say{margin:12px auto 0;padding:0 20px;min-height:1.5em}
+html:not(.trip) .rail{height:auto;display:flex;flex-wrap:wrap;justify-content:center;gap:16px;padding:0 20px}html:not(.trip) .rail canvas{height:min(40svh,30vw);margin:0}html:not(.trip) .tabs{display:none}
+@media(max-width:860px){header{grid-template-columns:1fr auto}h1{font-size:clamp(2.7rem,12.4vw,3.8rem)}.rail{height:min(40svh,52vw)}.next{padding-top:108px}html:not(.trip) .rail canvas{height:44vw}}
+</style>
+</head><body>
+<main class="stage" id="stage"><div class="pin" id="pin">
+  <canvas id="c" aria-hidden="true"></canvas>
+  <header><a class="logo" href="#" aria-label="Aeronym"><svg data-lockup></svg></a><nav class="in" aria-label="Main"><a href="#work">Work</a><a href="#services">Services</a><a href="#process">Process</a></nav><a class="btn fill in" href="#contact">Start a project</a></header>
+<section class="hero">
+  <div class="copy" data-o=".03 .16 0"><h1 class="in" style="--i:1">Bring your launch into focus</h1><p class="sub in" style="--i:2">Films, websites and ads that show people what your startup does.</p>
+    <form id="f" class="in" style="--i:3"><input id="q" aria-label="What are you launching?" placeholder="What are you launching?" autocomplete="off" maxlength="46"><button class="send" aria-label="Send"><svg viewBox="0 0 24 24"><path d="M5 12h14M12.5 5.5 19 12l-6.5 6.5"/></svg></button><p class="note" id="note" role="status"></p></form></div>
+</section>
+<section class="next" id="work" aria-labelledby="t2">
+  <h2 id="t2" data-r=".24 .46 60">One brief, three pieces</h2>
+  <div class="rail" id="rail" data-r=".22 .48 120"><canvas aria-label="Sample launch film" style="aspect-ratio:16/9"></canvas><canvas aria-label="Sample website" style="aspect-ratio:1.1"></canvas><canvas aria-label="Sample ad" style="aspect-ratio:9/16"></canvas></div>
+  <div class="tabs" id="tabs" data-r=".36 .52"><button aria-pressed="true">Film</button><button aria-pressed="false">Website</button><button aria-pressed="false">Ads</button></div><p class="sub" id="say" aria-live="polite" data-r=".38 .54">The story, in motion.</p>
+</section>
+</div></main>
+<script src="shared/logo.js"></script><script src="shared/loader.js"></script><script src="shared/trip.js"></script><script src="shared/reel.js"></script><script src="shared/gl.js"></script>
+<script>
+(() => {
+const $ = i => document.getElementById(i), trip = Trip({ span: 5, there: .06, past: .42, out: [.02, .10], back: [.46, .56] }), still = trip.still, q = $('q'), hand = Hand(), O = { hot: '#ff4b2b', bg: '#0a0f16', font: '"Inter Tight",system-ui,sans-serif' }, FN = [REEL.film, REEL.site, REEL.ad], cvs = [...document.querySelectorAll('#rail canvas')], btns = [...document.querySelectorAll('#tabs button')], SAY = ['The story, in motion.', 'Where people land after the film.', 'Short cuts of the film for every feed.'];
+let born = 0, last = 0, FT = 2.3, act = 0, pulse = 0; q.addEventListener('input', () => { const v = q.value.trim().replace(/\s+/g, ' '); if (v) O.line = v.replace(/^an? /i, ''); else delete O.line; pulse = Math.min(1, pulse + .3); $('note').textContent = ''; if (still) rest(); });
+/* Conectar aquí el correo o CRM. Hoy no envía nada. */
+$('f').addEventListener('submit', e => { e.preventDefault(); if (!q.value.trim()) return q.focus(); pulse = 1; $('note').textContent = 'This form is not connected to an inbox yet.'; });
+const rest = () => cvs.forEach((c, i) => REEL.paint(c, FN[i], [3.7, 1, 1.4][i], O)); btns.forEach((b, i) => b.onclick = () => trip.to([.66, .83, 1][i]));
+/* Enfoque: la pieza activa queda nítida y las otras, borrosas */
+const rail = dt => { const s = trip.ss(.70, .80) + trip.ss(.86, .96), i = Math.round(s); if (i !== act) { act = i; btns.forEach((b, k) => b.setAttribute('aria-pressed', k === i)); $('say').textContent = SAY[i]; } FT += dt; const w = cvs.map(c => c.offsetWidth), g = Math.max(28, G ? G.W * .05 : 40), at = [0, w[0] / 2 + g + w[1] / 2]; at[2] = at[1] + w[1] / 2 + g + w[2] / 2; const f = Math.floor(Math.min(s, 1.999)), x0 = at[f] + (at[f + 1] - at[f]) * (s - f), foc = (1 - trip.ss(.26, .54)) * 16;
+  cvs.forEach((c, k) => { const d = Math.min(1.4, Math.abs(k - s)); c.style.transform = `translateX(${at[k] - x0 - w[k] / 2}px) scale(${1 - d * .12})`; c.style.filter = d * 11 + foc > .3 ? `blur(${(d * 11 + foc).toFixed(1)}px)` : 'none'; c.style.opacity = 1 - d * .35; if (d < 1.05) REEL.paint(c, FN[k], FT + k * .7, O, d < .5 ? 2 : 1); }); };
+/* Lente de anillos: la luz de atrás se refracta en cada canal circular y separa un poco los colores */
+const G = GLX($('c'), `uniform vec2 uP; uniform float uT,uK,uO,uZ,uI,uU;
+vec3 lamp(vec2 q){ float r=length(q), a=atan(q.y,q.x), a1=uT*.22+uP.x*1.1+.6, a2=-uT*.16+uP.y*.9+3.4;
+  float arc=exp(-abs(r-1.42)*3.6), s1=pow(.5+.5*cos(a-a1),5.), s2=pow(.5+.5*cos(a-a2),9.); vec2 l=1.36*vec2(cos(a1),sin(a1)); float hot=exp(-dot(q-l,q-l)*5.);
+  return vec3(.80,.90,1.)*arc*(s1*1.25+s2*.8+.05)+vec3(1.,.98,.95)*hot*1.5+vec3(.16,.34,.72)*exp(-abs(r-1.2)*1.7)*(.10+.5*s1+.3*s2); }
+void main(){ vec2 p=(gl_FragCoord.xy*2.-uR)/uR.y; float asp=uR.x/uR.y; p.y-=.02; float r=length(p); vec2 dir=p/max(r,1e-4); float w=.088*uZ, x=r/w, id=floor(x), f=fract(x)*2.-1., aa=2./(uR.y*w)*2.;
+  float b=f*(1.-.3*f*f), sc=1./uZ; vec3 col=vec3(0.); for(int k=0;k<3;k++) for(int j=0;j<3;j++) col[k]+=lamp(dir*(r*sc+b*(.34+float(k-1)*.055)+(float(j)-1.)*.02))[k]/3.;
+  col*=.35+.65*sqrt(max(0.,1.-f*f*.97)); col+=lamp(dir*(r*sc-.3*sign(f)))*smoothstep(.86,.98,f)*.5; col*=1.-smoothstep(1.-aa*2.5,1.,abs(f))*.6;
+  float edge=smoothstep(uI,uI+.42,r), rc=(id+.5)*w; col*=edge*(1.+uU*.8)*smoothstep(0.,.5,uK*2.8-rc); col+=vec3(.55,.72,1.)*.010*sqrt(max(0.,1.-f*f))*uK;
+  col*=1.-.93*smoothstep(.56,.86,p.y+.02)*(1.-smoothstep(1.,1.3,uZ)); col=1.-exp(-col*1.5); col=pow(col,vec3(.9)); col+=(h(gl_FragCoord.xy+fract(uT)*71.)-.5)*.018+vec3(.019,.023,.031);
+  float op=smoothstep(0.,.62,uO-rc), al=op<=0.?1.:smoothstep(op-aa,op+aa,abs(f))*(1.-smoothstep(.94,1.,op)); for(int k=0;k<3;k++) col[k]+=exp(-max(abs(f)-op+float(k-1)*.05,0.)*9.)*op*(1.-op)*2.6; o=vec4(min(col,1.)*al,al); }`, { alpha: true }); if (!G) { document.fonts.ready.then(rest); Loader(); return; }
+const size = () => { G.size(); if (still) { rest(); draw(0); } };
+function draw(now) {
+  const dt = Math.min(.1, Math.max(0, now - last) / 1000); last = now; trip.tick(dt); hand.tick(dt, 3); pulse *= Math.exp(-dt * 1.6); if (!still && trip.p > .16) rail(dt); if (!still && trip.p > .5) { $('c').style.visibility = 'hidden'; return; } $('c').style.visibility = '';
+  G.set('uP', hand.x, hand.y); G.set('uT', still ? 3 : now / 1000); G.set('uK', still ? 1 : born ? 1 - (1 - trip.cl((now - born) / 2200)) ** 3 : 0); G.set('uO', still ? 0 : trip.io(.05, .48) * 3.1); G.set('uZ', still ? 1 : 1 + trip.ss(.02, .48) * 1.1); G.set('uI', G.W < G.H ? .56 : .74); G.set('uU', pulse); G.draw();
+}
+size(); addEventListener('resize', size); document.fonts.ready.then(size);
+if (!still) requestAnimationFrame(function loop(n) { requestAnimationFrame(loop); if (!document.hidden) draw(n); });
+Loader({ onReveal() { born = performance.now(); } });
+})();
+</script></body></html>

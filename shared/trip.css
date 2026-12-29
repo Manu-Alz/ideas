@@ -1,0 +1,8 @@
+/* Recorrido: el hero y la sección siguiente comparten una pantalla fija mientras se baja.
+   Sin JavaScript o con movimiento reducido quedan como dos secciones normales, una debajo de la otra. */
+.pin{position:relative}.pin>header{position:absolute;inset:0 0 auto;z-index:6}.pin>.hero{padding-top:76px}
+.next{position:relative;min-height:100svh;overflow:hidden;background:var(--bg)}
+.next h2{margin:0;font-weight:500;letter-spacing:-.045em;line-height:1;text-wrap:balance}.next p{margin:0;text-wrap:pretty}.next canvas{display:block}
+.trip .pin{position:sticky;top:0;height:100svh;overflow:hidden}
+.trip .pin>.hero,.trip .pin>.next{position:absolute;inset:0;height:auto;min-height:0}
+.trip .pin>.next{visibility:hidden}.trip.there .pin>.next{visibility:visible}.trip.past .pin>.hero{visibility:hidden}

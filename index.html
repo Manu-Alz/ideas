@@ -1,0 +1,20 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AERONYM: ideas</title><meta name="description" content="Estilos de hero y transición para la web de AERONYM.">
+<style>
+:root{--ink:#101114;--paper:#fff;--mute:#b9bdc6;--font:system-ui,sans-serif}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--ink);overflow:hidden}
+body{display:grid;grid-template-rows:44px 1fr}
+nav{display:flex;align-items:stretch;justify-content:safe center;overflow-x:auto;font:500 14px var(--font)}
+#r{margin-left:28px}
+button{border:0;background:none;color:var(--mute);padding:0 13px;font:inherit;cursor:pointer;white-space:nowrap}button:hover{color:var(--paper)}
+button[aria-pressed=true]{color:var(--ink);background:var(--paper)}
+button:focus-visible{outline:2px solid var(--paper);outline-offset:-4px}
+iframe{border:0;width:100%;height:100%;display:block}
+</style></head><body>
+<nav aria-label="Estilos"><button data-f="vidrio">Vidrio</button><button data-f="lente">Lente</button><button data-f="linea-de-tiempo">Línea de tiempo</button><button data-f="antes-y-despues">Antes y después</button><button data-f="escenario-led">Escenario LED</button><button id="r">Repetir carga</button></nav>
+<iframe title="Estilo elegido"></iframe>
+<script>
+const f=document.querySelector('iframe'),b=[...document.querySelectorAll('[data-f]')];let cur;
+const go=x=>{cur=x;f.contentWindow.location.replace(x.dataset.f+'.html?'+Date.now());b.forEach(y=>y.setAttribute('aria-pressed',y===x));x.scrollIntoView({inline:'center',block:'nearest'});history.replaceState(null,'','#'+x.dataset.f)};
+const from=()=>b.find(x=>x.dataset.f===location.hash.slice(1))||b[0];
+b.forEach(x=>x.onclick=()=>go(x));document.getElementById('r').onclick=()=>go(cur);addEventListener('hashchange',()=>go(from()));go(from());
+</script></body></html>

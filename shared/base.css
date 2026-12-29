@@ -1,0 +1,16 @@
+/* Lo común a los tres heroes: carga, foco, entrada del contenido */
+*{box-sizing:border-box}html,body{margin:0;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+a{color:inherit;text-decoration:none}button,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.logo svg{display:block;width:132px;fill:currentColor}
+.js .logo svg{opacity:0}.js.logo-in .logo svg{opacity:1}
+.loader{position:fixed;inset:0;z-index:50;display:grid;place-items:center;color:var(--ink)}
+.loader-bg{position:absolute;inset:0;background:var(--load,var(--bg))}
+.loader-in{position:relative;width:min(340px,58vw)}
+.loader-logo{display:block;width:100%;fill:currentColor;overflow:visible}
+.loader-logo .ghost{opacity:.1}
+.loader-bar{position:absolute;left:50%;bottom:clamp(40px,9vh,88px);width:120px;height:1px;margin-left:-60px;background:currentColor;transform:scaleX(0);transform-origin:0 50%}
+.js .in{opacity:0;transform:translateY(14px)}
+.js.ready .in{opacity:1;transform:none;transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--i,0)*70ms)}
+@media(prefers-reduced-motion:reduce){.js .in,.js.ready .in{transform:none;transition:none}}

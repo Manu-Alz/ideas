@@ -1,0 +1,12 @@
+/* Menú y botones comunes a las versiones. Cada página define --g (margen), --r (radio) y colores */
+header{display:flex;align-items:center;gap:20px;height:76px;padding:0 var(--g);color:var(--ink)}
+nav{display:flex;margin-left:auto;font-size:15px;font-weight:500}nav a{padding:10px 14px;transition:color .2s}nav a:hover{color:var(--mute)}
+.btn{display:inline-flex;align-items:center;height:48px;padding:0 22px;border-radius:var(--r);font-size:16px;font-weight:500;white-space:nowrap;transition:background-color .2s}.btn:active{transform:translateY(1px)}
+.fill{background:var(--ink);color:var(--bg)}.fill:hover{background:color-mix(in srgb,var(--ink) 84%,var(--bg))}
+.ghost{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 26%,transparent)}.ghost:hover{background:color-mix(in srgb,var(--ink) 9%,transparent)}
+header .btn{height:42px;padding:0 18px;font-size:15px}
+h1,.h1{margin:0;font-weight:500;letter-spacing:-.045em;line-height:1;text-wrap:balance}
+.sub{margin:0;font-size:clamp(1.0625rem,1.3vw,1.25rem);line-height:1.45;color:var(--mute);text-wrap:balance}.acts{display:flex;gap:10px}
+.hero{position:relative;height:100svh;min-height:620px;overflow:hidden}
+#c{position:absolute;inset:0;width:100%;height:100svh;display:block;pointer-events:none}
+@media(max-width:860px){nav{display:none}header .btn{margin-left:auto}}
